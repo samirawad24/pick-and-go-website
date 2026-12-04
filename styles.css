@@ -1822,3 +1822,10 @@ a.google-badge-pill:hover {
   border-color: rgba(255,255,255,0.4);
   transform: translateY(-1px);
 }
+
+/* ===== Footer location links ===== */
+.footer-places { margin-bottom: 2rem; }
+.footer-places strong { color: var(--orange); letter-spacing: 0.1em; font-size: 0.82rem; text-transform: uppercase; }
+.footer-places ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.4rem 2rem; }
+.footer-places a { color: rgba(255,255,255,0.82); font-size: 0.92rem; text-decoration: none; }
+.footer-places a:hover { color: var(--orange); }
