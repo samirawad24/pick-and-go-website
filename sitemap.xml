@@ -2,21 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.pickandgorentals.com/</loc>
-    <lastmod>2026-06-24T12:00:00+00:00</lastmod>
+    <loc>https://pickandgorentals.com/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pickandgorentals.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pickandgorentals.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pickandgorentals.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickandgorentals.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pickandgorentals.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickandgorentals.com/"/>
   </url>
   <url>
-    <loc>https://www.pickandgorentals.com/es/</loc>
-    <lastmod>2026-06-24T12:00:00+00:00</lastmod>
+    <loc>https://pickandgorentals.com/es/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pickandgorentals.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.pickandgorentals.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pickandgorentals.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickandgorentals.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pickandgorentals.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickandgorentals.com/"/>
   </url>
 </urlset>
