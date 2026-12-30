@@ -1829,3 +1829,12 @@ a.google-badge-pill:hover {
 .footer-places ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.4rem 2rem; }
 .footer-places a { color: rgba(255,255,255,0.82); font-size: 0.92rem; text-decoration: none; }
 .footer-places a:hover { color: var(--orange); }
+
+/* Legal links and form notice */
+.legal-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.legal-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.form-legal { margin: 0.75rem auto 0; max-width: 62ch; font-size: 0.82rem; line-height: 1.5; color: #4C5874; text-align: center; }
+.form-legal a { color: inherit; text-decoration: underline; }
+
+.footer-bottom .legal-links { justify-content: center; margin-bottom: 0.5rem; }
+.footer-bottom .legal-links a { color: rgba(255,255,255,0.82); font-size: 0.92rem; }

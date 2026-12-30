@@ -127,3 +127,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .hub table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .95rem; }
 .hub th, .hub td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .hub th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+footer .legal-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; width: 100%; }
+footer .legal-links a { display: inline-flex; align-items: center; min-height: 44px; }

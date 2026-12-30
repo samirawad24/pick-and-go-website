@@ -104,10 +104,10 @@ const I18N = {
     'hero.eyebrow':  'Pick & Go Rent A Car · Miami & Fort Lauderdale · MIA & FLL · Ports · Hotel Delivery',
     'hero.title':    'Pick a car.<br/>Go anywhere.',
     'hero.subtitle': 'Premium rental cars in Miami & Fort Lauderdale. Reserve in 60 seconds. Instant reply via WhatsApp.',
-    'hero.urgency':  '⚡ High demand — only a few vehicles left this week',
     'hero.ctaWa':    'Chat on WhatsApp',
     'hero.ctaForm':  'Get a Quote →',
 
+    'hero.urgency':  '⚡ High demand: only a few vehicles left this week',
     'trust.rating':    '5-star rated · 100+ happy renters',
     'trust.fees':      'No hidden fees',
     'trust.service':   'Available 24/7',
@@ -139,6 +139,7 @@ const I18N = {
     'form.optional':   '(optional)',
     'form.submit':     'Get My Quote',
     'form.note':       'No commitment · Instant reply via WhatsApp',
+    'form.legal':      `By sending this form you agree that we may call, text or WhatsApp you about your quote. Once paid, reservations are non-refundable; you can move dates with 2 days' notice. See our <a href="/legal/privacy.html?lang=en">Privacy Policy</a> and <a href="/legal/refunds.html?lang=en">Refund Policy</a>.`,
     'form.skipWa':     'Prefer to chat directly? Message us on WhatsApp →',
     'form.trustLine':  '5.0 on Google · Usually replies in under 5 minutes',
 
@@ -181,7 +182,7 @@ const I18N = {
     'why.l6':      'Every car detailed before pickup',
     'why.l7':      'Local team — we know South Florida',
     'why.l8':      'Available 24/7, every day of the year',
-    'cred.rebook': 'Flexible Rebooking<br/><small>Change dates anytime</small>',
+    'cred.rebook': 'Flexible Rebooking<br/><small>Move dates with 2 days\' notice</small>',
 
     'faq.title':    'Frequently Asked Questions',
     'faq.subtitle': 'Quick answers to common questions. Still curious? WhatsApp us anytime.',
@@ -226,10 +227,10 @@ const I18N = {
     'hero.eyebrow':  'Pick & Go Rent A Car · Miami y Fort Lauderdale · MIA & FLL · Puertos · Entrega en hotel',
     'hero.title':    'Elige tu auto.<br/>Conduce a donde quieras.',
     'hero.subtitle': 'Renta de autos premium en Miami y Fort Lauderdale. Reserva en 60 segundos. Respuesta inmediata por WhatsApp.',
-    'hero.urgency':  '⚡ Alta demanda — quedan pocos vehículos disponibles esta semana',
     'hero.ctaWa':    'Chat por WhatsApp',
     'hero.ctaForm':  'Cotizar →',
 
+    'hero.urgency':  '⚡ Alta demanda: quedan pocos vehículos disponibles esta semana',
     'trust.rating':    'Calificación 5 estrellas · 100+ clientes felices',
     'trust.fees':      'Sin cargos ocultos',
     'trust.service':   'Disponibles 24/7',
@@ -261,6 +262,7 @@ const I18N = {
     'form.optional':   '(opcional)',
     'form.submit':     'Solicitar cotización',
     'form.note':       'Sin compromiso · Respuesta inmediata por WhatsApp',
+    'form.legal':      `Al enviar este formulario aceptas que te llamemos o te escribamos por SMS o WhatsApp sobre tu cotización. Una vez pagada, la reserva no es reembolsable; puedes cambiar las fechas con 2 días de aviso. Consulta nuestra <a href="/legal/privacy.html?lang=es">Política de privacidad</a> y la <a href="/legal/refunds.html?lang=es">Política de reembolsos</a>.`,
     'form.skipWa':     '¿Prefieres hablar directo? Escríbenos por WhatsApp →',
     'form.trustLine':  '5.0 en Google · Respondemos en menos de 5 minutos',
 
@@ -303,7 +305,7 @@ const I18N = {
     'why.l6':      'Cada auto detallado antes de la entrega',
     'why.l7':      'Equipo local — conocemos el Sur de Florida',
     'why.l8':      'Disponibles 24/7, los 365 días del año',
-    'cred.rebook': 'Reserva Flexible<br/><small>Cambia la fecha cuando quieras</small>',
+    'cred.rebook': 'Reserva Flexible<br/><small>Cambia fechas con 2 días de aviso</small>',
 
     'faq.title':    'Preguntas frecuentes',
     'faq.subtitle': '¿Tienes dudas? Aquí están las respuestas. Si aún tienes preguntas, escríbenos por WhatsApp.',
@@ -555,7 +557,8 @@ function buildModalContent(category) {
             <input type="tel" name="phone" autocomplete="tel" required />
           </div>
         </div>
-        <button type="submit" class="btn btn-submit mmf-submit">${submitMiniLbl}</button>
+        <button type="submit" class="btn btn-primary btn-submit mmf-submit">${submitMiniLbl}</button>
+        <p class="form-legal">${I18N[document.documentElement.lang === 'es' ? 'es' : 'en']['form.legal']}</p>
       </form>
     </div>
     <div class="modal-footer-cta">
@@ -828,18 +831,7 @@ function wireFormSubmit() {
       fbq('track', 'Lead');
     }
 
-    // 3) Background POST to Netlify Forms
-    try {
-      await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(fd).toString()
-      });
-    } catch (err) {
-      console.warn('Netlify form POST failed (WhatsApp still opened):', err);
-    }
-
-    // 4) Show success toast instead of alert
+    // 3) Show success toast instead of alert
     const successMsg = (lang === 'es')
       ? '¡Gracias! Abrimos WhatsApp con tu consulta. Si no te abrió la app, escríbenos al 754-265-3882.'
       : "Thanks! We opened WhatsApp with your details. If WhatsApp didn't open, text us at 754-265-3882.";
